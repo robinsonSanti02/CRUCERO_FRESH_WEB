@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Premium | Crucero Fresh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="carta-page pro-carta-page">
+<header class="pro-hero">
+    <nav class="navbar pro-navbar">
+        <a class="logo-box logo-link" href="{{ url_for('inicio') }}">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Crucero Fresh">
+            <div><h1>Crucero Fresh</h1><p>Restaurant Cevichería</p></div>
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('carta') }}">Carta</a>
+            <a href="#pedido-panel">Carrito <span id="nav-cart-count" class="nav-cart-count">0</span></a>
+            <a href="{{ url_for('login') }}">Admin</a>
+        </div>
+    </nav>
+    <div class="pro-hero-content">
+        <div class="pro-badge">🌊 Carta marina oficial</div>
+        <h2>Una carta fresca, elegante y lista para pedir</h2>
+        <p>Ceviches, rondas, sopas marinas, arroces, criollos y bebidas con el sabor peruano de Crucero Fresh.</p>
+        <div class="pro-hero-actions"><a href="#carta" class="btn btn-primary">Explorar carta</a><a href="#pedido-panel" class="btn btn-secondary">Ver pedido</a></div>
+    </div>
+</header>
+
+<main class="pro-main" id="carta">
+    <section class="pro-intro-card">
+        <div><span>CRUCERO FRESH</span><h2>Carta completa</h2><p>Selecciona tus platos favoritos y agrégalos al pedido con un clic.</p></div>
+        <div class="pro-stats"><strong>86+</strong><small>opciones marinas y criollas</small></div>
+    </section>
+
+    <nav class="category-pills" aria-label="Categorías de la carta">
+        <a href="#sec0">🐟 Ceviches Clásicos</a>
+<a href="#sec1">⭐ Especialidades De La Casa</a>
+<a href="#sec2">🥛 Leches Marinas</a>
+<a href="#sec3">🍋 Tiraditos</a>
+<a href="#sec4">🦀 Piqueos Y Causas</a>
+<a href="#sec5">🍽️ Dúos, Tríos Y Rondas</a>
+<a href="#sec6">🍲 Sopas Marinas</a>
+<a href="#sec7">🍚 Arroces Y Chaufas</a>
+<a href="#sec8">🦑 Chicharrones, Jaleas Y Pescados</a>
+<a href="#sec9">🍛 Criollos Y Norteños</a>
+<a href="#sec10">🥤 Bebidas</a>
+    </nav>
+
+    <div class="pro-layout">
+        <div class="pro-menu-column">
+            <section id="sec0" class="pro-category">
+        <div class="pro-category-title"><span>🐟</span><div><small>Categoría</small><h3>CEVICHES CLÁSICOS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche de Pescado</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Ceviche de Pescado', 28)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche Mixto</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 35.00</strong><button onclick="agregarCarrito('Ceviche Mixto', 35)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche Carretillero</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Ceviche Carretillero', 25)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec1" class="pro-category">
+        <div class="pro-category-title"><span>⭐</span><div><small>Categoría</small><h3>ESPECIALIDADES DE LA CASA</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche Chiclayano</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Ceviche Chiclayano', 30)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche de Conchas Negras</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 35.00</strong><button onclick="agregarCarrito('Ceviche de Conchas Negras', 35)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche Crucero Fresh</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Ceviche Crucero Fresh', 28)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche a los 3 Ajíes</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Ceviche a los 3 Ajíes', 30)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec2" class="pro-category">
+        <div class="pro-category-title"><span>🥛</span><div><small>Categoría</small><h3>LECHES MARINAS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Leche de Tigre</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 15.00</strong><button onclick="agregarCarrito('Leche de Tigre', 15)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Leche de Pantera</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 18.00</strong><button onclick="agregarCarrito('Leche de Pantera', 18)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Leche Loca</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 15.00</strong><button onclick="agregarCarrito('Leche Loca', 15)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec3" class="pro-category">
+        <div class="pro-category-title"><span>🍋</span><div><small>Categoría</small><h3>TIRADITOS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Tiradito Criollo</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Tiradito Criollo', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Tiradito Tres Tiempos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Tiradito Tres Tiempos', 30)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Tiradito a la Chalaca</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Tiradito a la Chalaca', 30)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec4" class="pro-category">
+        <div class="pro-category-title"><span>🦀</span><div><small>Categoría</small><h3>PIQUEOS Y CAUSAS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Conchas a la Parmesana</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Conchas a la Parmesana', 30)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Choritos a la Chalaca</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 20.00</strong><button onclick="agregarCarrito('Choritos a la Chalaca', 20)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Pulpo al Olivo</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Pulpo al Olivo', 30)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Causa Acevichada</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Causa Acevichada', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Causa de Langostinos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 20.00</strong><button onclick="agregarCarrito('Causa de Langostinos', 20)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Causa de Pulpa de Cangrejo</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Causa de Pulpa de Cangrejo', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Cóctel de Langostino</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Cóctel de Langostino', 25)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec5" class="pro-category">
+        <div class="pro-category-title"><span>🍽️</span><div><small>Categoría</small><h3>DÚOS, TRÍOS Y RONDAS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche + Arroz con Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Ceviche + Arroz con Mariscos', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche + Chicharrón Mixto</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Ceviche + Chicharrón Mixto', 28)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche + Chicharrón de Pota</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 20.00</strong><button onclick="agregarCarrito('Ceviche + Chicharrón de Pota', 20)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche + Chaufa de Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Ceviche + Chaufa de Mariscos', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche de Conchas Negras + Arroz con Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 32.00</strong><button onclick="agregarCarrito('Ceviche de Conchas Negras + Arroz con Mariscos', 32)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Leche Loca + Chicharrón de Calamar</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 32.00</strong><button onclick="agregarCarrito('Leche Loca + Chicharrón de Calamar', 32)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche + Arroz con Mariscos + Chicharrón Mixto</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 32.00</strong><button onclick="agregarCarrito('Ceviche + Arroz con Mariscos + Chicharrón Mixto', 32)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche + Chaufa de Mariscos + Chicharrón de Pota</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 32.00</strong><button onclick="agregarCarrito('Ceviche + Chaufa de Mariscos + Chicharrón de Pota', 32)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche + Arroz con Mariscos + Chicharrón de Calamar</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 35.00</strong><button onclick="agregarCarrito('Ceviche + Arroz con Mariscos + Chicharrón de Calamar', 35)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche + Causa de Langostinos + Arroz con Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 38.00</strong><button onclick="agregarCarrito('Ceviche + Causa de Langostinos + Arroz con Mariscos', 38)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ceviche de Conchas Negras + Arroz con Mariscos + Chicharrón de Calamar</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 40.00</strong><button onclick="agregarCarrito('Ceviche de Conchas Negras + Arroz con Mariscos + Chicharrón de Calamar', 40)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ronda Marina Clásica</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 60.00</strong><button onclick="agregarCarrito('Ronda Marina Clásica', 60)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Ronda Marina Premium</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 65.00</strong><button onclick="agregarCarrito('Ronda Marina Premium', 65)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec6" class="pro-category">
+        <div class="pro-category-title"><span>🍲</span><div><small>Categoría</small><h3>SOPAS MARINAS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chilcano de Pescado</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 20.00</strong><button onclick="agregarCarrito('Chilcano de Pescado', 20)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Aguadito de Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Aguadito de Mariscos', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chupe de Langostinos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Chupe de Langostinos', 30)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chupe de Cangrejo</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 35.00</strong><button onclick="agregarCarrito('Chupe de Cangrejo', 35)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Parihuela de Filete</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Parihuela de Filete', 30)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Parihuela Mixta</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 35.00</strong><button onclick="agregarCarrito('Parihuela Mixta', 35)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Parihuela de Cabrilla</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Parihuela de Cabrilla', 28)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Sudado de Filete</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Sudado de Filete', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Sudado de Cabrilla</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Sudado de Cabrilla', 30)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec7" class="pro-category">
+        <div class="pro-category-title"><span>🍚</span><div><small>Categoría</small><h3>ARROCES Y CHAUFAS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Arroz Norteño de Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Arroz Norteño de Mariscos', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Arroz con Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Arroz con Mariscos', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Arroz con Langostinos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Arroz con Langostinos', 30)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Arroz con Conchas Negras</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 32.00</strong><button onclick="agregarCarrito('Arroz con Conchas Negras', 32)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chaufa de Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Chaufa de Mariscos', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chaufa de Langostinos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Chaufa de Langostinos', 28)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chaufa de Calamar</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Chaufa de Calamar', 30)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec8" class="pro-category">
+        <div class="pro-category-title"><span>🦑</span><div><small>Categoría</small><h3>CHICHARRONES, JALEAS Y PESCADOS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chicharrón de Pescado</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Chicharrón de Pescado', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chicharrón Mixto</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Chicharrón Mixto', 28)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chicharrón de Calamar</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 35.00</strong><button onclick="agregarCarrito('Chicharrón de Calamar', 35)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chicharrón de Pota</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 22.00</strong><button onclick="agregarCarrito('Chicharrón de Pota', 22)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Jalea Mixta</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 35.00</strong><button onclick="agregarCarrito('Jalea Mixta', 35)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Jalea Imperial Familiar</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 65.00</strong><button onclick="agregarCarrito('Jalea Imperial Familiar', 65)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Cabrilla Frita</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Cabrilla Frita', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Pescado al Ajo</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Pescado al Ajo', 28)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Cabrilla a lo Macho</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Cabrilla a lo Macho', 28)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec9" class="pro-category">
+        <div class="pro-category-title"><span>🍛</span><div><small>Categoría</small><h3>CRIOLLOS Y NORTEÑOS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Lomo Saltado</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Lomo Saltado', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Tacu Tacu con Lomo Saltado</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 30.00</strong><button onclick="agregarCarrito('Tacu Tacu con Lomo Saltado', 30)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chicharrón de Pollo</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 22.00</strong><button onclick="agregarCarrito('Chicharrón de Pollo', 22)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Pollo a la Plancha con Papas Fritas</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 22.00</strong><button onclick="agregarCarrito('Pollo a la Plancha con Papas Fritas', 22)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Arroz con Pato</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 35.00</strong><button onclick="agregarCarrito('Arroz con Pato', 35)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Seco de Pato</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 32.00</strong><button onclick="agregarCarrito('Seco de Pato', 32)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Seco de Cabrito con Frejoles</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 32.00</strong><button onclick="agregarCarrito('Seco de Cabrito con Frejoles', 32)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Picante de Mariscos</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 25.00</strong><button onclick="agregarCarrito('Picante de Mariscos', 25)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Pescado a la Chorrillana</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 28.00</strong><button onclick="agregarCarrito('Pescado a la Chorrillana', 28)">Agregar</button></div>
+        </article></div>
+    </section>
+<section id="sec10" class="pro-category">
+        <div class="pro-category-title"><span>🥤</span><div><small>Categoría</small><h3>BEBIDAS</h3></div></div>
+        <div class="pro-menu-list"><article class="pro-menu-item">
+            <div class="dish-info"><h4>Inka Cola "Gordita"</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 6.00</strong><button onclick="agregarCarrito('Inka Cola Gordita', 6)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Inka Cola 600 ml</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 5.00</strong><button onclick="agregarCarrito('Inka Cola 600 ml', 5)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Coca Cola 600 ml</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 5.00</strong><button onclick="agregarCarrito('Coca Cola 600 ml', 5)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Inka Cola 1 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 8.00</strong><button onclick="agregarCarrito('Inka Cola 1 L', 8)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Coca Cola 1 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 8.00</strong><button onclick="agregarCarrito('Coca Cola 1 L', 8)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Inka Cola 1.5 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 10.00</strong><button onclick="agregarCarrito('Inka Cola 1.5 L', 10)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Coca Cola 1.5 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 10.00</strong><button onclick="agregarCarrito('Coca Cola 1.5 L', 10)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Inka Cola 3 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 16.00</strong><button onclick="agregarCarrito('Inka Cola 3 L', 16)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Coca Cola 3 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 16.00</strong><button onclick="agregarCarrito('Coca Cola 3 L', 16)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Agua San Mateo 600 ml</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 3.00</strong><button onclick="agregarCarrito('Agua San Mateo 600 ml', 3)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Agua Cielo 600 ml</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 2.50</strong><button onclick="agregarCarrito('Agua Cielo 600 ml', 2.5)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Pilsen 630 ml</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 10.00</strong><button onclick="agregarCarrito('Pilsen 630 ml', 10)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Cusqueña Trigo 620 ml</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 12.00</strong><button onclick="agregarCarrito('Cusqueña Trigo 620 ml', 12)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Cusqueña Negra 620 ml</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 12.00</strong><button onclick="agregarCarrito('Cusqueña Negra 620 ml', 12)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chicha Morada 1 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 16.00</strong><button onclick="agregarCarrito('Chicha Morada 1 L', 16)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Maracuyá 1 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 16.00</strong><button onclick="agregarCarrito('Maracuyá 1 L', 16)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Limonada Frozen 1 L</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 16.00</strong><button onclick="agregarCarrito('Limonada Frozen 1 L', 16)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Chicha de Jora</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 15.00</strong><button onclick="agregarCarrito('Chicha de Jora', 15)">Agregar</button></div>
+        </article><article class="pro-menu-item">
+            <div class="dish-info"><h4>Clarito de Jora</h4><p>Preparado al estilo Crucero Fresh, con sazón marina peruana.</p></div>
+            <div class="dish-action"><strong>S/ 15.00</strong><button onclick="agregarCarrito('Clarito de Jora', 15)">Agregar</button></div>
+        </article></div>
+    </section>
+        </div>
+        <aside id="pedido-panel" class="pro-cart-panel carrito" aria-label="Carrito de pedido">
+            <button type="button" class="cart-close" onclick="cerrarCarritoMovil()" aria-label="Cerrar carrito">×</button>
+            <div class="carrito-top"><div><span>Pedido online</span><h2>🛒 Tu pedido</h2><p>Agrega platos y envía el pedido por WhatsApp.</p></div></div>
+            <div id="items-carrito" class="items-carrito"><p class="vacio">Tu carrito está vacío.</p></div>
+            <div class="pedido-datos">
+                <input id="cliente" type="text" placeholder="Tu nombre">
+                <input id="direccion" type="text" placeholder="Dirección o referencia">
+            </div>
+            <div class="total-box"><h3>Total</h3><strong>S/<span id="total">0.00</span></strong></div>
+            <div class="carrito-actions">
+                <button class="btn-limpiar" onclick="vaciarCarrito()">Vaciar</button>
+                <button class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<button type="button" class="floating-cart" onclick="abrirCarritoMovil()">🛒 <span>Ver pedido</span><b id="floating-cart-count">0</b></button>
+<div class="cart-overlay" onclick="cerrarCarritoMovil()"></div>
+<footer><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Crucero Fresh"><h2>Crucero Fresh</h2><p>Restaurant Cevichería | El lugar ideal para toda la familia</p></footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

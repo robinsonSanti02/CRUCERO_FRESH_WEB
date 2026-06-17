@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crucero Fresh | Restaurant Cevichería</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="hero" id="inicio">
+    <nav class="navbar">
+        <div class="logo-box">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Crucero Fresh">
+            <div><h1>Crucero Fresh</h1><p>Restaurant Cevichería</p></div>
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a><a href="{{ url_for('carta') }}">Carta</a><a href="#carrito">Carrito <span id="nav-cart-count" class="nav-cart-count">0</span></a><a href="{{ url_for('login') }}">Admin</a>
+        </div>
+    </nav>
+    <section class="hero-content">
+        <span class="etiqueta">🌊 Sabor marino peruano</span>
+        <h2>El lugar ideal para toda la familia</h2>
+        <p>Ceviches, mariscos, rondas marinas y platos criollos preparados con frescura, sabor y pasión.</p>
+        <div class="hero-buttons"><a href="{{ url_for('carta') }}" class="btn btn-primary">Ver carta</a><a href="#carrito" class="btn btn-secondary">Hacer pedido</a></div>
+    </section>
+</header>
+<main>
+<section class="intro"><span>⚓ Bienvenido</span><h2>Nuestra carta marina</h2><p>También puedes elegir desde nuestros productos destacados y armar tu pedido online.</p></section>
+<section id="menu" class="menu">
+    <h2>🔥 Carta de productos</h2>
+    <div class="cards">
+        {% for p in productos %}
+        <div class="card">
+            <img src="{{ url_for('static', filename=p.imagen) }}" alt="{{ p.nombre }}">
+            <div class="card-body">
+                <span>{{ p.categoria }}</span><h3>{{ p.nombre }}</h3><p>{{ p.descripcion }}</p>
+                <div class="price-row"><b>S/{{ '%.0f'|format(p.precio) }}</b><button onclick="agregarCarrito('{{ p.nombre }}', {{ p.precio }})">Agregar</button></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+<section class="cta-carta-home">
+    <div>
+        <span>📖 Carta completa</span>
+        <h2>Explora toda nuestra carta marina</h2>
+        <p>Tenemos ceviches, rondas, sopas, arroces, criollos, bebidas y más opciones para elegir.</p>
+    </div>
+    <a href="{{ url_for('carta') }}" class="btn btn-primary">Ver carta completa</a>
+</section>
+<section id="carrito" class="carrito">
+    <div class="carrito-top"><div><span>Pedido online</span><h2>🛒 Tu pedido</h2><p>Agrega tus platos favoritos y envía el pedido por WhatsApp.</p></div></div>
+    <div id="items-carrito" class="items-carrito"><p class="vacio">Tu carrito está vacío.</p></div>
+    <div class="pedido-datos">
+        <input id="cliente" type="text" placeholder="Tu nombre">
+        <input id="direccion" type="text" placeholder="Dirección o referencia">
+    </div>
+    <div class="total-box"><h3>Total</h3><strong>S/<span id="total">0.00</span></strong></div>
+    <div class="carrito-actions">
+        <button class="btn-limpiar" onclick="vaciarCarrito()">Vaciar carrito</button>
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</button>
+    </div>
+</section>
+</main>
+<a href="#carrito" class="floating-cart">🛒<span id="floating-cart-count">0</span></a>
+<footer><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Crucero Fresh"><h2>Crucero Fresh</h2><p>Restaurant Cevichería | El lugar ideal para toda la familia</p></footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

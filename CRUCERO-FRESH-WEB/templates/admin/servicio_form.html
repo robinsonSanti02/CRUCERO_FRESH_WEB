@@ -1,0 +1,11 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ 'Editar servicio' if registro else 'Nuevo servicio' }}{% endblock %}
+{% block content %}
+<form method="post" class="form-panel">
+<label>Nombre</label><input name="nombre" value="{{ registro.nombre if registro else '' }}" required>
+<label>Descripción</label><textarea name="descripcion">{{ registro.descripcion if registro else '' }}</textarea>
+<label>Precio</label><input type="number" step="0.01" name="precio" value="{{ registro.precio if registro else '0' }}" required>
+<label>Estado</label><select name="estado"><option>Activo</option><option>Inactivo</option></select>
+<button>Guardar</button><a class="back-link" href="{{ url_for('servicios') }}">Cancelar</a>
+</form>
+{% endblock %}

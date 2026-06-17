@@ -1,0 +1,14 @@
+{% extends 'admin/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats-grid">
+    <div><span>Usuarios</span><b>{{ stats.usuarios }}</b></div>
+    <div><span>Productos</span><b>{{ stats.productos }}</b></div>
+    <div><span>Servicios</span><b>{{ stats.servicios }}</b></div>
+    <div><span>Clientes</span><b>{{ stats.clientes }}</b></div>
+</div>
+<section class="panel-card">
+    <h2>CRUD implementado</h2>
+    <p>Desde este panel puedes crear, listar, editar y eliminar usuarios del login, productos de la carta, servicios y clientes.</p>
+</section>
+{% endblock %}

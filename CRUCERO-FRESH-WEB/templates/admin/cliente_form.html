@@ -1,0 +1,12 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ 'Editar cliente' if registro else 'Nuevo cliente' }}{% endblock %}
+{% block content %}
+<form method="post" class="form-panel">
+<label>Nombre</label><input name="nombre" value="{{ registro.nombre if registro else '' }}" required>
+<label>Teléfono</label><input name="telefono" value="{{ registro.telefono if registro else '' }}">
+<label>Dirección</label><input name="direccion" value="{{ registro.direccion if registro else '' }}">
+<label>Referencia</label><textarea name="referencia">{{ registro.referencia if registro else '' }}</textarea>
+<label>Estado</label><select name="estado"><option>Activo</option><option>Inactivo</option></select>
+<button>Guardar</button><a class="back-link" href="{{ url_for('clientes') }}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ 'Editar usuario' if registro else 'Nuevo usuario' }}{% endblock %}
+{% block content %}
+<form method="post" class="form-panel">
+<label>Nombre</label><input name="nombre" value="{{ registro.nombre if registro else '' }}" required>
+<label>Usuario</label><input name="usuario" value="{{ registro.usuario if registro else '' }}" required>
+<label>Contraseña {{ '(dejar vacío para no cambiar)' if registro else '' }}</label><input type="password" name="password" {% if not registro %}required{% endif %}>
+<label>Rol</label><select name="rol"><option>Administrador</option><option>Caja</option><option>Cocina</option><option>Mozo</option><option>Delivery</option></select>
+<label>Estado</label><select name="estado"><option>Activo</option><option>Inactivo</option></select>
+<button>Guardar</button><a class="back-link" href="{{ url_for('usuarios') }}">Cancelar</a>
+</form>
+{% endblock %}

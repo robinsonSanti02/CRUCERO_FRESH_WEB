@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Crucero Fresh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="login-card">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Crucero Fresh">
+        <h1>Panel Crucero Fresh</h1>
+        <p>Ingresa para administrar productos, servicios, clientes y usuarios.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="post" class="form-admin">
+            <label>Usuario</label>
+            <input name="usuario" required placeholder="admin">
+            <label>Contraseña</label>
+            <input type="password" name="password" required placeholder="admin123">
+            <button type="submit">Ingresar</button>
+        </form>
+        <a class="back-link" href="{{ url_for('inicio') }}">Volver a la web</a>
+    </div>
+</body>
+</html>

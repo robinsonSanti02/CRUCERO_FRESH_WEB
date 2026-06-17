@@ -1,0 +1,8 @@
+{% extends 'admin/base.html' %}
+{% block title %}Productos{% endblock %}
+{% block content %}
+<a class="btn-admin" href="{{ url_for('producto_form') }}">+ Nuevo producto</a>
+<div class="table-card"><table><thead><tr><th>ID</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Imagen</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+{% for r in registros %}<tr><td>{{ r.id }}</td><td>{{ r.nombre }}</td><td>{{ r.categoria }}</td><td>S/{{ '%.2f'|format(r.precio) }}</td><td>{{ r.imagen }}</td><td>{{ r.estado }}</td><td class="actions"><a href="{{ url_for('producto_form', id=r.id) }}">Editar</a><form method="post" action="{{ url_for('producto_eliminar', id=r.id) }}" onsubmit="return confirm('¿Eliminar producto?')"><button>Eliminar</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
